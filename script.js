@@ -249,7 +249,7 @@
 
   // Stagger delay via CSS var set once per element
   const srSelectors = [
-    '.about-content', '.about-visual',
+    '.about-content',
     '.highlight-card', '.menu-card',
     '.info-card', '.contact-form-wrap',
     '.offer-content', '.section-header',

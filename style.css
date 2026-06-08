@@ -477,86 +477,81 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
    ABOUT SECTION
    contain: layout style — isolated repaint zone
    ============================================ */
+/* ============================================
+   ABOUT SECTION
+   Upgrade: Full-screen hero typographic block with soft contrast
+   ============================================ */
 .about {
-  padding: 96px 0;
-  background: var(--bg);
+  padding: 110px 0;
+  background: radial-gradient(circle at center, #1b1915 0%, #111111 100%);
+  position: relative;
+  overflow: hidden;
   contain: layout style;
 }
 
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 72px;
-  align-items: center;
-}
-
-.about-image-frame { position: relative; }
-
-.about-img-placeholder {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1.1;
-  background: linear-gradient(135deg, var(--surface), var(--surface-2));
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
-}
-
-/* STATIC icon — no continuous animation = zero scroll lag in About section */
-.about-icon-display {
-  font-size: 5.5rem;
-  /* Removed floatIcon animation entirely — was the #1 scroll lag cause */
-}
-
-.floating-badge {
+.about::before {
+  content: '';
   position: absolute;
-  background: rgba(28,28,28,0.92);
-  border: 1px solid var(--border);
-  border-radius: 50px;
-  padding: 7px 15px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--amber);
-  white-space: nowrap;
-  /* Removed will-change + floatBadge animations — no more promoted layers */
+  inset: 0;
+  background: rgba(255, 191, 0, 0.015);
+  pointer-events: none;
 }
 
-.badge-1 { top: 18px;    right: -18px; }
-.badge-2 { bottom: 55px; left: -18px;  }
-.badge-3 { bottom: 16px; right: -8px;  }
+.about-wrapper {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.about-content {
+  width: 100%;
+  text-align: center;
+}
+
+.section-tag-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
 
 .section-tag {
   display: inline-block;
   background: rgba(255,191,0,0.09);
   border: 1px solid rgba(255,191,0,0.28);
   color: var(--amber);
-  padding: 5px 15px;
+  padding: 6px 18px;
   border-radius: 50px;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
-  margin-bottom: 14px;
 }
 
-.section-title {
+.about .section-title {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
   font-weight: 800;
-  line-height: 1.2;
-  margin-bottom: 22px;
+  line-height: 1.25;
+  margin-bottom: 28px;
+  text-align: center;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .text-accent { color: var(--amber); }
 
+.about-story-text {
+  max-width: 780px;
+  margin: 0 auto 48px;
+}
+
 .about-para {
-  color: var(--text-muted);
-  margin-bottom: 18px;
-  font-size: 1rem;
-  line-height: 1.8;
+  color: rgba(245, 245, 245, 0.88);
+  margin-bottom: 24px;
+  font-size: 1.15rem;
+  line-height: 1.85;
+  text-align: center;
 }
 
 .about-para strong { color: var(--text); }
@@ -1148,8 +1143,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
    RESPONSIVE
    ============================================ */
 @media (max-width: 900px) {
-  .about-grid            { grid-template-columns: 1fr; gap: 44px; }
-  .about-visual          { display: none; }
   .highlights-grid       { grid-template-columns: 1fr 1fr; }
   .contact-grid          { grid-template-columns: 1fr; gap: 36px; }
   .hero-stats            { padding: 16px 20px; }
