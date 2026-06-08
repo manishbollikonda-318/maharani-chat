@@ -243,8 +243,8 @@
       }
     });
   }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -36px 0px'
+    threshold: 0.05,           // trigger earlier — less waiting
+    rootMargin: '0px 0px -20px 0px' // reveal before fully in view
   });
 
   // Stagger delay via CSS var set once per element
@@ -260,7 +260,8 @@
   srSelectors.forEach(sel => {
     $$(sel).forEach((el, i) => {
       el.classList.add('sr');
-      el.style.transitionDelay = `${i * 0.055}s`;
+      // 30ms stagger — fast enough to feel instant, visible enough to look smooth
+      el.style.transitionDelay = `${i * 0.03}s`;
       srObserver.observe(el);
       staggerIndex++;
     });

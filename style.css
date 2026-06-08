@@ -182,7 +182,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   padding: 120px 24px 80px;
 }
 
-/* GPU-composited hero image — own layer via will-change */
+/* Static hero image — no continuous animation = zero scroll-time GPU drain */
 .hero-bg-image {
   position: absolute;
   inset: 0;
@@ -190,14 +190,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  will-change: transform;
-  animation: heroZoom 24s ease-in-out infinite alternate;
-}
-
-/* ONLY transform (GPU) — no width/height/background changes */
-@keyframes heroZoom {
-  from { transform: scale(1.0) translateZ(0); }
-  to   { transform: scale(1.06) translateZ(0); }
+  /* translateZ promotes to own layer ONCE — no ongoing repaints */
+  transform: translateZ(0);
 }
 
 .hero-overlay {
@@ -251,7 +245,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   height: 8px;
   background: var(--green);
   border-radius: 50%;
-  will-change: opacity, transform;
   animation: pulse 2.4s ease-in-out infinite;
 }
 
@@ -415,7 +408,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   gap: 8px;
   font-size: 0.72rem;
   color: var(--text-muted);
-  will-change: transform;
   animation: bounceY 2.2s ease-in-out infinite;
   transform: translateX(-50%);
 }
@@ -435,7 +427,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   height: 7px;
   background: var(--amber);
   border-radius: 2px;
-  will-change: transform, opacity;
   animation: scrollWheel 2.2s ease-in-out infinite;
 }
 
@@ -514,16 +505,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   overflow: visible;
 }
 
-/* Float: transform only */
+/* STATIC icon — no continuous animation = zero scroll lag in About section */
 .about-icon-display {
   font-size: 5.5rem;
-  will-change: transform;
-  animation: floatIcon 4.5s ease-in-out infinite;
-}
-
-@keyframes floatIcon {
-  0%, 100% { transform: translateY(0) translateZ(0); }
-  50%       { transform: translateY(-14px) translateZ(0); }
+  /* Removed floatIcon animation entirely — was the #1 scroll lag cause */
 }
 
 .floating-badge {
@@ -536,17 +521,12 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   font-weight: 700;
   color: var(--amber);
   white-space: nowrap;
-  will-change: transform;
+  /* Removed will-change + floatBadge animations — no more promoted layers */
 }
 
 .badge-1 { top: 18px;    right: -18px; }
-.badge-2 { bottom: 55px; left: -18px; animation: floatBadge 3.2s ease-in-out infinite; }
-.badge-3 { bottom: 16px; right: -8px;  animation: floatBadge 3.8s ease-in-out infinite 0.4s; }
-
-@keyframes floatBadge {
-  0%, 100% { transform: translateY(0) translateZ(0); }
-  50%       { transform: translateY(-7px) translateZ(0); }
-}
+.badge-2 { bottom: 55px; left: -18px;  }
+.badge-3 { bottom: 16px; right: -8px;  }
 
 .section-tag {
   display: inline-block;
@@ -1118,13 +1098,14 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .footer-copy { font-size: 0.78rem; color: var(--text-dim); margin-top: 6px; }
 
 /* ============================================
-   SCROLL REVEAL — GPU-safe
+   SCROLL REVEAL — GPU-safe, ultra-fast
    opacity + transform only (both composited)
    ============================================ */
 .sr {
   opacity: 0;
-  transform: translateY(28px) translateZ(0);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(18px) translateZ(0);
+  /* Reduced from 0.6s → 0.35s: snappy, no perceived delay */
+  transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
 .sr.visible {
@@ -1137,14 +1118,14 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
    ============================================ */
 .reveal-up {
   opacity: 0;
-  transform: translateY(28px) translateZ(0);
-  animation: revealUp 0.65s cubic-bezier(0.4,0,0.2,1) forwards;
+  transform: translateY(20px) translateZ(0);
+  animation: revealUp 0.5s cubic-bezier(0.4,0,0.2,1) forwards;
 }
 
-.delay-1 { animation-delay: 0.10s; }
-.delay-2 { animation-delay: 0.22s; }
-.delay-3 { animation-delay: 0.36s; }
-.delay-4 { animation-delay: 0.50s; }
+.delay-1 { animation-delay: 0.08s; }
+.delay-2 { animation-delay: 0.16s; }
+.delay-3 { animation-delay: 0.26s; }
+.delay-4 { animation-delay: 0.36s; }
 
 @keyframes revealUp {
   to { opacity: 1; transform: translateY(0) translateZ(0); }
