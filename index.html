@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maharani Chat — Hyderabad's Finest Street Food | Miyapur</title>
+  <meta name="description" content="Experience Hyderabad's highest-rated street food at Maharani Chat, Miyapur. Authentic Panipuri, Dahi Puri, Pav Bhaji and more. 100% Veg. Open 5 PM–11 PM daily." />
+  <meta name="keywords" content="Maharani Chat, Miyapur, Hyderabad, Panipuri, Chaat, Street Food, Dahi Puri, Pav Bhaji, Vegetarian" />
+  <meta property="og:title" content="Maharani Chat — Hyderabad's Finest Street Food" />
+  <meta property="og:description" content="Authentic flavors, elite hygiene. Visit us at Miyapur, Hyderabad." />
+  <!-- Preload critical assets BEFORE render -->
+  <link rel="preload" href="hero-image.png" as="image" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- display=swap prevents render-blocking on font load -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" id="nav-logo">
+        <span class="logo-crown">👑</span>
+        <span class="logo-text">Maharani <span class="logo-accent">Chat</span></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#menu" class="nav-link">Menu</a></li>
+        <li><a href="#reviews" class="nav-link">Reviews</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a href="tel:09133744388" class="nav-cta" id="nav-call-btn">📞 Call Now</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-image" role="img" aria-label="Maharani Chat food display"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <!-- Canvas particles: zero DOM nodes, GPU composited -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <div class="hero-content">
+      <div class="hero-badge reveal-up">
+        <span class="badge-dot"></span>
+        ⭐ 4.8 Stars · Hyderabad's Top Rated Chaat
+      </div>
+      <h1 class="hero-headline reveal-up delay-1">
+        Authentic Flavors,<br />
+        <span class="headline-accent">Elite Hygiene</span>
+      </h1>
+      <p class="hero-sub reveal-up delay-2">
+        Savor Hyderabad's highest-rated Panipuri, crispy Chaats &amp; sizzling Pav Bhaji — crafted fresh, served with royal care at Miyapur's most beloved chaat station.
+      </p>
+      <div class="hero-ctas reveal-up delay-3">
+        <a href="#menu" class="btn btn-primary" id="view-menu-btn">
+          <span>👑 View Live Menu</span>
+        </a>
+        <a href="https://maps.google.com/?q=Maharani+Chat+Miyapur+Hyderabad" target="_blank" class="btn btn-secondary" id="get-directions-btn">
+          <span>📍 Get Directions</span>
+        </a>
+      </div>
+      <div class="hero-stats reveal-up delay-4">
+        <div class="stat-item">
+          <span class="stat-number">4.8★</span>
+          <span class="stat-label">Google Rating</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Pure Vegetarian</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">15%</span>
+          <span class="stat-label">Student Discount</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">5–11 PM</span>
+          <span class="stat-label">Open Daily</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-indicator">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>Scroll to Explore</span>
+    </div>
+  </section>
+
+  <!-- ========== TRUST BAR ========== -->
+  <div class="trust-bar" id="trust-bar">
+    <div class="trust-container">
+      <div class="trust-item">🌿 100% Pure Vegetarian</div>
+      <div class="trust-sep">✦</div>
+      <div class="trust-item">🧼 Immaculate Hygiene</div>
+      <div class="trust-sep">✦</div>
+      <div class="trust-item">🎓 Student Discount 15% OFF</div>
+      <div class="trust-sep">✦</div>
+      <div class="trust-item">⏰ Open Daily 5 PM – 11 PM</div>
+      <div class="trust-sep">✦</div>
+      <div class="trust-item">📍 Miyapur, Hyderabad</div>
+    </div>
+  </div>
+
+  <!-- ========== ABOUT SECTION ========== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-image-frame">
+            <div class="about-img-placeholder">
+              <div class="about-icon-display">👑</div>
+              <div class="floating-badge badge-1">🌿 100% Veg</div>
+              <div class="floating-badge badge-2">⭐ 4.8 Stars</div>
+              <div class="floating-badge badge-3">🎓 Student Friendly</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-content">
+          <div class="section-tag">Our Story</div>
+          <h2 class="section-title">The Royal Street Food <span class="text-accent">Experience</span></h2>
+          <p class="about-para">
+            Maharani Chat brings you a delightful street food experience where <strong>taste meets uncompromising neatness</strong>. Located in the heart of Miyapur, we recreate your favorite street corner cravings under pristine, hygienic conditions using only clean, fresh ingredients. Every single bite is perfectly balanced to deliver the crisp, sweet, and tangy flavors you love — the way they were always meant to be enjoyed.
+          </p>
+          <p class="about-para">
+            From our legendary Panipuri that bursts with perfectly spiced water, to our creamy Dahi Puri crowned with pomegranate and sev, and our rich, buttery Pav Bhaji sizzling on the griddle — every item on our menu is a testament to the art of authentic Indian street food, elevated to a regal standard.
+          </p>
+          <div class="highlights-grid">
+            <div class="highlight-card" id="highlight-veg">
+              <div class="highlight-icon">🌿</div>
+              <h4>100% Veg-Only</h4>
+              <p>Pure vegetarian preparation ensuring absolute quality, trust, and flavor integrity.</p>
+            </div>
+            <div class="highlight-card" id="highlight-hygiene">
+              <div class="highlight-icon">✨</div>
+              <h4>Immaculate Hygiene</h4>
+              <p>Celebrated by patrons for maintaining an exceptionally neat, clean, and modern setup.</p>
+            </div>
+            <div class="highlight-card" id="highlight-student">
+              <div class="highlight-icon">🎓</div>
+              <h4>Student Lounge</h4>
+              <p>Show your ID card and unlock an exclusive <strong>15% discount</strong> on all your favorites!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MENU SECTION ========== -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Our Royal Menu</div>
+        <h2 class="section-title">Crafted Fresh, <span class="text-accent">Every Day</span></h2>
+        <p class="section-sub">Authentic street food favorites, made with the finest ingredients and served with pride.</p>
+      </div>
+
+      <!-- Menu Filter Tabs -->
+      <div class="menu-tabs" id="menu-tabs">
+        <button class="menu-tab active" data-category="all" id="tab-all">All Items</button>
+        <button class="menu-tab" data-category="signature" id="tab-signature">👑 Signature</button>
+        <button class="menu-tab" data-category="chaat" id="tab-chaat">🌶️ Chaats</button>
+        <button class="menu-tab" data-category="pavbhaji" id="tab-pavbhaji">🧈 Pav Bhaji</button>
+        <button class="menu-tab" data-category="frankie" id="tab-frankie">🌯 Frankies</button>
+        <button class="menu-tab" data-category="desserts" id="tab-desserts">🍦 Sweets</button>
+      </div>
+
+      <div class="menu-grid" id="menu-grid">
+
+        <!-- SIGNATURE -->
+        <div class="menu-card" data-category="signature" id="menu-chat-platter">
+          <div class="menu-card-badge">👑 Best Seller</div>
+          <div class="menu-card-icon">🍽️</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Chat Platter</h3>
+              <span class="menu-price">₹180</span>
+            </div>
+            <p>Ultimate sampler: Panipuri, Dahi Puri, and Pav Bhaji combined into one royal experience.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span><span class="tag">🔥 Popular</span></div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="signature" id="menu-basket-chat">
+          <div class="menu-card-icon">🧺</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Basket Chat</h3>
+              <span class="menu-price">₹140</span>
+            </div>
+            <p>A rich, crispy basket overflowing with authentic flavors, chutneys, and toppings.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span><span class="tag">✨ Premium</span></div>
+          </div>
+        </div>
+
+        <!-- CHAATS -->
+        <div class="menu-card" data-category="chaat" id="menu-paani-puri">
+          <div class="menu-card-icon">💦</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Paani Puri</h3>
+              <span class="menu-price">₹40</span>
+            </div>
+            <p>Crisp, flavorful, and perfectly spiced signature water. The classic you crave.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span><span class="tag">❤️ Fan Fav</span></div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="chaat" id="menu-dahi-puri">
+          <div class="menu-card-badge">⭐ Top Rated</div>
+          <div class="menu-card-icon">🥣</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Dahi Puri</h3>
+              <span class="menu-price">₹70</span>
+            </div>
+            <p>Rich, creamy dahi over perfectly crisp pooris. Highly popular — a must-order.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span><span class="tag">🔥 Popular</span></div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="chaat" id="menu-sev-puri">
+          <div class="menu-card-icon">🌶️</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Sev Puri / Bhel Puri / Masala Puri</h3>
+              <span class="menu-price">₹70</span>
+            </div>
+            <p>Three classic chaat varieties, each bursting with tangy chutneys and crunchy sev.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span></div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="chaat" id="menu-dahi-papdi">
+          <div class="menu-card-icon">🥗</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Dahi Papdi / Dahi Aloo Tikki</h3>
+              <span class="menu-price">₹70</span>
+            </div>
+            <p>Crisp papdi layered with creamy dahi, sweet chutney, and aromatic spices.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span></div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="chaat" id="menu-vada-paav">
+          <div class="menu-card-icon">🍔</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Vada Paav</h3>
+              <span class="menu-price">₹40</span>
+            </div>
+            <p>Mumbai-style crowd-favorite classic slider. Crispy vada, soft paav, green chutney.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span><span class="tag">🏙️ Mumbai Style</span></div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="chaat" id="menu-cutlet-ragada">
+          <div class="menu-card-icon">🫓</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Cutlet / Papdi Ragada</h3>
+              <span class="menu-price">₹70</span>
+            </div>
+            <p>Hearty ragada peas topped over crispy cutlet or papdi with tangy chutneys.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span></div>
+          </div>
+        </div>
+
+        <!-- PAV BHAJI -->
+        <div class="menu-card" data-category="pavbhaji" id="menu-special-pav">
+          <div class="menu-card-icon">🧈</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Special Pav Bhaji</h3>
+              <span class="menu-price">₹100</span>
+            </div>
+            <p>Rich, spiced bhaji with buttered pavs. The classic done right.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span></div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="pavbhaji" id="menu-butter-pav">
+          <div class="menu-card-icon">💛</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Butter Pav Bhaji</h3>
+              <span class="menu-price">₹110</span>
+            </div>
+            <p>Extra butter, extra richness. Sizzling hot bhaji with generously buttered pavs.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span><span class="tag">🔥 Popular</span></div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="pavbhaji" id="menu-cheese-pav">
+          <div class="menu-card-icon">🧀</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Cheese Pav Bhaji</h3>
+              <span class="menu-price">₹120</span>
+            </div>
+            <p>Loaded with melted cheese over spiced bhaji. An indulgent premium treat.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span><span class="tag">✨ Premium</span></div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="pavbhaji" id="menu-chole-bhature">
+          <div class="menu-card-icon">🫶</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Chole Bhature</h3>
+              <span class="menu-price">₹130</span>
+            </div>
+            <p>Fluffy, deep-fried bhature with spiced, tangy chole. North Indian comfort food.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span></div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="pavbhaji" id="menu-raj-kachori">
+          <div class="menu-card-badge">👑 Royal Pick</div>
+          <div class="menu-card-icon">👑</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Raj Kachori</h3>
+              <span class="menu-price">₹100</span>
+            </div>
+            <p>The king of chaats. A giant kachori overflowing with dahi, chutneys, sev, and fillings.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span><span class="tag">✨ Premium</span></div>
+          </div>
+        </div>
+
+        <!-- FRANKIES -->
+        <div class="menu-card" data-category="frankie" id="menu-veg-frankie">
+          <div class="menu-card-icon">🌯</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Veg / Schezwan / Cheese / Aloo Frankie</h3>
+              <span class="menu-price">₹70</span>
+            </div>
+            <p>Crispy, soft, and loaded wraps with your choice of classic or fusion fillings.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span></div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="frankie" id="menu-paneer-frankie">
+          <div class="menu-card-icon">🫙</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Paneer Tikka / Achari Frankie</h3>
+              <span class="menu-price">₹80</span>
+            </div>
+            <p>Grilled paneer tikka or tangy achari filling wrapped in a hot, fresh roti.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span><span class="tag">🔥 Popular</span></div>
+          </div>
+        </div>
+
+        <!-- DESSERTS / SWEETS -->
+        <div class="menu-card" data-category="desserts" id="menu-samosa">
+          <div class="menu-card-icon">🔺</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Samosa / Onion Samosa</h3>
+              <span class="menu-price">₹25–₹30</span>
+            </div>
+            <p>Golden, crispy, and perfectly spiced samosas. The perfect anytime snack.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span></div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="desserts" id="menu-jalebi">
+          <div class="menu-card-icon">🍥</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Jalebi</h3>
+              <span class="menu-price">₹30</span>
+            </div>
+            <p>Hot, crispy, and sugar-syrup-soaked jalebis. Sweet heaven on every bite.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span><span class="tag">🍬 Sweet</span></div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="desserts" id="menu-gulab-jamun">
+          <div class="menu-card-icon">🍨</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Gulab Jamun with Ice Cream</h3>
+              <span class="menu-price">₹50</span>
+            </div>
+            <p>Warm gulab jamun with cold ice cream — the ultimate hot-cold contrast dessert.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span><span class="tag">❤️ Crowd Fav</span></div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="desserts" id="menu-rose-milk">
+          <div class="menu-card-icon">🌹</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Special Rose Milk</h3>
+              <span class="menu-price">₹70</span>
+            </div>
+            <p>Refreshing, chilled rose-flavored milk. The perfect sweet companion to spicy chaats.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span><span class="tag">🌹 Refreshing</span></div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="desserts" id="menu-falooda">
+          <div class="menu-card-icon">🍧</div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3>Falooda</h3>
+              <span class="menu-price">₹80</span>
+            </div>
+            <p>Layered with noodles, rose syrup, sabja seeds, and creamy ice cream. Pure indulgence.</p>
+            <div class="menu-tags"><span class="tag">🌿 Veg</span><span class="tag">✨ Premium</span></div>
+          </div>
+        </div>
+
+      </div><!-- /menu-grid -->
+    </div>
+  </section>
+
+  <!-- ========== STUDENT OFFER BANNER ========== -->
+  <section class="offer-banner" id="offer-banner">
+    <div class="offer-content">
+      <div class="offer-icon">🎓</div>
+      <div class="offer-text">
+        <h3>Student Special Offer!</h3>
+        <p>Show your valid ID card at the counter and get an exclusive <strong>15% discount</strong> on your entire order.</p>
+      </div>
+      <a href="tel:09133744388" class="btn btn-offer" id="offer-call-btn">Claim Now →</a>
+    </div>
+  </section>
+
+  <!-- ========== REVIEWS SECTION ========== -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">What People Say</div>
+        <h2 class="section-title">Loved by <span class="text-accent">Thousands</span></h2>
+        <div class="overall-rating">
+          <div class="rating-stars">⭐⭐⭐⭐⭐</div>
+          <div class="rating-number">4.8 / 5</div>
+          <div class="rating-label">Based on Google Reviews · Local Food Explorers</div>
+        </div>
+      </div>
+
+      <div class="reviews-slider" id="reviews-slider">
+        <div class="review-card active" id="review-1">
+          <div class="review-quote">"</div>
+          <p class="review-text">Every item tasted so delicious and well-prepared, especially the panipuri and dahi puri — crisp, flavorful, and perfectly balanced. This is truly Hyderabad's finest chaat experience!</p>
+          <div class="review-footer">
+            <div class="reviewer-avatar">L</div>
+            <div class="reviewer-info">
+              <strong>Lalitha Sowjanya</strong>
+              <span>⭐⭐⭐⭐⭐ · Local Guide</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card" id="review-2">
+          <div class="review-quote">"</div>
+          <p class="review-text">The place is clean and hygienic. Dahi Puri tastes sooo delicious 😋 Good quality 👍, neatness maintained. I've been coming here for months and it never disappoints!</p>
+          <div class="review-footer">
+            <div class="reviewer-avatar">C</div>
+            <div class="reviewer-info">
+              <strong>Community Verified Review</strong>
+              <span>⭐⭐⭐⭐⭐ · Regular Patron</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card" id="review-3">
+          <div class="review-quote">"</div>
+          <p class="review-text">Food is good, specially pani puri and bhel puri. 5/5 Stars for food, service, and atmosphere! The hygiene standards here are absolutely unmatched in Miyapur!</p>
+          <div class="review-footer">
+            <div class="reviewer-avatar">A</div>
+            <div class="reviewer-info">
+              <strong>Amith Reddy</strong>
+              <span>⭐⭐⭐⭐⭐ · Food Explorer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-controls">
+        <button class="slider-btn" id="prev-review" aria-label="Previous review">‹</button>
+        <div class="slider-dots">
+          <span class="dot active" id="dot-0"></span>
+          <span class="dot" id="dot-1"></span>
+          <span class="dot" id="dot-2"></span>
+        </div>
+        <button class="slider-btn" id="next-review" aria-label="Next review">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT / FOOTER ========== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="section-tag">Find Us</div>
+          <h2 class="section-title">Visit <span class="text-accent">Maharani Chat</span></h2>
+
+          <div class="info-cards">
+            <div class="info-card" id="info-location">
+              <div class="info-icon">📍</div>
+              <div>
+                <h4>Location</h4>
+                <p>No. 940, Mayuri Nagar Main Rd,<br />Huda Complex, Mayuri Nagar,<br />Miyapur, Hyderabad, Telangana 500049<br /><em>(Inside Gandikota Dosa)</em></p>
+              </div>
+            </div>
+            <div class="info-card" id="info-phone">
+              <div class="info-icon">📞</div>
+              <div>
+                <h4>Phone</h4>
+                <a href="tel:09133744388" class="info-link">091337 44388</a>
+              </div>
+            </div>
+            <div class="info-card" id="info-hours">
+              <div class="info-icon">⏰</div>
+              <div>
+                <h4>Operating Hours</h4>
+                <p><strong>Open Daily</strong> · 5:00 PM – 11:00 PM<br /><em>Peak Hours: From 5:00 PM</em></p>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://maps.google.com/?q=Maharani+Chat+Miyapur+Hyderabad" target="_blank" class="btn btn-primary map-btn" id="open-maps-btn">
+            Open in Google Maps →
+          </a>
+        </div>
+
+        <div class="contact-form-wrap">
+          <h3>Get in Touch 💬</h3>
+          <p>Leave a message and we'll get back to you shortly!</p>
+          <form class="contact-form" id="contact-form">
+            <div class="form-group">
+              <input type="text" id="form-name" name="name" placeholder="Your Name" required />
+            </div>
+            <div class="form-group">
+              <input type="tel" id="form-phone" name="phone" placeholder="Phone Number" required />
+            </div>
+            <div class="form-group">
+              <input type="email" id="form-email" name="email" placeholder="Email Address (optional)" />
+            </div>
+            <div class="form-group">
+              <select id="form-inquiry" name="inquiry">
+                <option value="">Select Inquiry Type</option>
+                <option value="bulk">Bulk / Catering Order</option>
+                <option value="student">Student Discount Verification</option>
+                <option value="feedback">Feedback / Compliment</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <textarea id="form-message" name="message" placeholder="Your message..." rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary full-width" id="form-submit-btn">
+              Send Message 🚀
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="footer">
+    <div class="footer-container">
+      <div class="footer-logo">
+        <span class="logo-crown">👑</span>
+        <span class="logo-text">Maharani <span class="logo-accent">Chat</span></span>
+      </div>
+      <p class="footer-tagline">Authentic Flavors · Elite Hygiene · Miyapur's Finest</p>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+        <a href="tel:09133744388">📞 Call</a>
+      </div>
+      <p class="footer-copy">© 2024 Maharani Chat, Miyapur, Hyderabad · All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- defer: non-blocking, executes after HTML parse -->
+  <script src="script.js" defer></script>
+</body>
+</html>
